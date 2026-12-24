@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>C'è una strillettera per voi</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Toccate il sigillo per aprirla. Alzate il volume.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Meddon&display=swap">
+<style>
+:root{color-scheme:dark;--notte:#1b0710;--vino:#4a1322;--carta:#f6e6c2;--fiamma:#ffc65c;--cera:#c4232b}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse 90% 62% at 50% 46%,var(--vino),var(--notte) 78%) var(--notte);color:var(--carta);font:18px/1.45 'IM Fell English',Georgia,serif;overflow-x:clip}
+main{position:relative;min-height:100svh;display:grid;grid-template-rows:auto auto 1fr auto auto;justify-items:center;padding:clamp(88px,15svh,160px) 16px 14px;max-width:820px;margin:auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--fiamma);outline-offset:4px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#candele{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.c{position:absolute;width:var(--w);height:calc(var(--w)*var(--h));border-radius:3px 3px 5px 5px;background:linear-gradient(90deg,#b98f55,#fff1cf 38%,#f3d79c 62%,#9c713b);opacity:var(--o);animation:su var(--d) ease-in-out infinite alternate}
+.c::before{content:"";position:absolute;left:50%;bottom:calc(100% + 1px);width:62%;aspect-ratio:1/2.3;translate:-50% 0;border-radius:50% 50% 46% 46%/68% 68% 32% 32%;background:radial-gradient(ellipse at 50% 74%,#fff 12%,#ffe08a 42%,#ff9a2e 78%,transparent);transform-origin:50% 100%;animation:guizzo calc(var(--d)/9) ease-in-out infinite alternate}
+.c::after{content:"";position:absolute;left:50%;top:calc(var(--w)*-.8);width:calc(var(--w)*13);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,190,90,.30),rgba(255,160,70,.08) 42%,transparent 68%)}
+@keyframes su{to{transform:translateY(-14px)}}
+@keyframes guizzo{from{transform:scale(1,.94) rotate(-2deg)}to{transform:scale(.88,1.08) rotate(2deg)}}
+</style>
+<div id="candele" aria-hidden="true"></div>
+
+<main>
+<style>
+h1{position:relative;margin:0;font:400 clamp(20px,6vw,42px)/1.9 Meddon,cursive;white-space:nowrap;text-align:center;color:#ffe9bd}
+</style>
+<h1>Mr and Mrs Valentini</h1>
+
+<style>
+#scena{position:relative;z-index:2;width:min(100%,520px,58svh);aspect-ratio:1000/704;margin:10px 0 6px}
+#alone{position:absolute;inset:-34%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,110,36,.85),rgba(255,50,20,.35) 45%,transparent);opacity:var(--luce,0);pointer-events:none}
+#busta{position:absolute;inset:0;will-change:transform}
+#scena.attesa #busta{animation:respira 3.4s ease-in-out infinite alternate}
+#ombra{position:absolute;inset:6% 2% -5%;border-radius:12px;background:#000;opacity:.5;filter:blur(18px)}
+#carta{position:absolute;inset:0;perspective:min(260vw,1300px);perspective-origin:50% 42%}
+#carta img{position:absolute;left:0;top:0;width:100%;height:auto;display:block}
+.strato{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform}
+.strato .r{opacity:var(--rosso,0)}
+#brace{position:absolute;left:0;right:0;top:-8%;height:92%;background:radial-gradient(closest-side,#fff3b8,#ffb52e 22%,#ff5a12 48%,rgba(190,16,6,.5) 72%,transparent);opacity:var(--brace,0);mix-blend-mode:screen}
+#tasca{transform-origin:50% 100%}
+#patta{transform-origin:50% 0}
+#patta img{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+#patta .retro{transform:rotateX(180deg) scaleY(-1);transform-origin:50% 50%}
+#sigillo{position:absolute;left:50%;top:55.1%;width:25.2%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;padding:0}
+#sigillo i{position:absolute;inset:0;background:url(sigillo.webp) center/100% 100%;filter:drop-shadow(0 5px 5px rgba(50,14,4,.55))}
+#sigillo i:first-child{clip-path:polygon(0 0,54% 0,47% 22%,56% 38%,45% 55%,55% 74%,48% 100%,0 100%)}
+#sigillo i:nth-child(2){clip-path:polygon(100% 0,54% 0,47% 22%,56% 38%,45% 55%,55% 74%,48% 100%,100% 100%)}
+#sigillo svg{position:absolute;left:33%;top:31%;width:38%;fill:#ffd9a0;opacity:0;transition:opacity .2s;filter:drop-shadow(0 1px 1px #5a0a0c)}
+#scena.attesa #sigillo svg{opacity:.92}
+#scena.rotto #sigillo i{transition:transform .85s cubic-bezier(.3,.1,.8,.6),opacity .35s .5s;opacity:0}
+#scena.rotto #sigillo i:first-child{transform:translate(-150%,190%) rotate(-150deg)}
+#scena.rotto #sigillo i:nth-child(2){transform:translate(140%,210%) rotate(130deg)}
+#scena.attesa #sigillo::after{content:"";position:absolute;inset:-4%;border-radius:50%;border:2px solid var(--fiamma);animation:invito 2.2s ease-out infinite}
+#fuoco{position:absolute;left:-20%;top:-60%;width:140%;height:200%;pointer-events:none}
+@keyframes respira{from{transform:rotate(-1.1deg)}to{transform:translateY(-6px) rotate(1.1deg)}}
+@keyframes invito{from{opacity:.95;scale:.92}to{opacity:0;scale:1.45}}
+</style>
+<div id="scena" class="attesa">
+  <div id="alone"></div>
+  <div id="busta">
+    <div id="ombra"></div>
+    <div id="carta">
+      <img src="dentro.webp" width="1000" height="704" alt="">
+      <div id="brace"></div>
+      <div id="tasca" class="strato"><img src="tasca.webp" width="1000" height="704" alt=""><img class="r" src="tasca-rossa.webp" width="1000" height="704" alt=""></div>
+      <div id="patta" class="strato"><img class="retro" src="patta-retro.webp" width="1000" height="440" alt=""><img src="patta.webp" width="1000" height="440" alt=""><img class="r" src="patta-rossa.webp" width="1000" height="440" alt="Busta di pergamena chiusa da un sigillo di ceralacca rossa"></div>
+    </div>
+    <button id="sigillo" type="button" aria-label="Apri la strillettera e ascolta"><i></i><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5l16 9.5-16 9.5z"/></svg></button>
+  </div>
+  <canvas id="fuoco" aria-hidden="true"></canvas>
+</div>
+
+<style>
+#voce{align-self:center;display:grid;place-items:center;width:100%;min-height:148px;margin:8px 0;text-align:center;text-wrap:balance;font-size:clamp(22px,6.1vw,32px);line-height:1.22}
+#voce p{margin:0;max-width:22em}
+#voce small{display:block;margin-top:8px;font-size:17px;color:#e2c79a}
+#voce .q{font-style:italic;color:#ecd4a6}
+#voce .u{font-family:'IM Fell English SC',serif;font-size:1.3em;line-height:1.08;color:#fff3d8}
+#voce .g{font-family:'IM Fell English SC',serif;font-size:clamp(54px,17.4vw,128px);line-height:1;color:var(--fiamma)}
+#voce .entra{animation:entra .22s ease-out}
+@keyframes entra{from{opacity:0;transform:scale(1.12)}}
+</style>
+<div id="voce"><p>Toccate il sigillo per aprirla.<small>Alzate il volume. Dura un minuto e mezzo.</small></p></div>
+
+<style>
+#comandi{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;width:min(100%,460px)}
+#comandi.via{visibility:hidden}
+#pausa{width:48px;height:48px;border-radius:50%;background:var(--cera);display:grid;place-items:center}
+#pausa svg{width:22px;fill:#fff}
+#barra{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:linear-gradient(90deg,var(--fiamma) var(--p,0%),#7a4350 var(--p,0%)) center/100% 4px no-repeat;cursor:pointer}
+#barra::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--carta)}
+#barra::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:var(--carta)}
+#tempo{font:15px system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#e2c79a}
+footer{margin-top:14px;font-size:14px;color:#d3b488;text-align:center}
+footer a{color:inherit}
+details{margin:0 auto 12px;width:min(100%,560px);font-size:18px;color:var(--carta)}
+summary{min-height:44px;display:grid;place-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+#testo p{margin:0 0 8px;text-align:left}
+</style>
+<div id="comandi" class="via">
+  <button id="pausa" type="button" aria-label="Pausa"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+  <input id="barra" type="range" min="0" max="1000" value="0" aria-label="Punto dell'audio">
+  <span id="tempo">0:00</span>
+</div>
+<footer>
+  <details id="leggi" hidden><summary>Rileggi la strillettera</summary><div id="testo"></div></details>
+  Voce generata con <a href="https://elevenlabs.io" rel="noopener">elevenlabs.io</a>
+</footer>
+<audio id="audio" src="strillettera.mp3" preload="auto"></audio>
+</main>
+
+<script src="tempi.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const audio = $('audio'), scena = $('scena'), busta = $('busta'), voce = $('voce'), fuoco = $('fuoco');
+const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+
+// candele sospese: x%, y%, larghezza, altezza relativa, opacità, durata
+const largo = innerWidth > 760;
+[[7,9,9,5,.95,5.2],[22,4,7,6,.75,6.4],[38,8,8,5,.85,5.8],[57,3,7,6,.7,7],[72,9,9,5,.9,5.5],[89,5,8,6,.85,6.2],
+ ...(largo ? [[4,40,13,5,.9,6.6],[13,64,10,6,.6,7.4],[93,36,13,5,.9,6],[85,62,10,6,.6,7.1],[20,30,8,6,.5,6.9],[79,27,8,6,.5,7.6]] : [])]
+.forEach(([x,y,w,h,o,d], i) => {
+  const c = document.createElement('div'); c.className = 'c';
+  c.style.cssText = `left:${x}%;top:${y}%;--w:${w * (largo ? 1.35 : 1)}px;--h:${h};--o:${o};--d:${d}s;animation-delay:${-i * 1.3}s`;
+  $('candele').append(c);
+});
+
+// testo completo, visibile solo alla fine
+FRASI.forEach(([, t]) => { const p = document.createElement('p'); p.textContent = t; $('testo').append(p); });
+
+// l'audio si scarica subito per intero, così sui telefoni parte senza attese; parte sempre da un tocco
+const intero = fetch('strillettera.mp3').then(r => { if (!r.ok) throw 0; return r.blob(); })
+  .then(f => { if (audio.paused && !audio.currentTime) audio.src = URL.createObjectURL(new Blob([f], {type: 'audio/mpeg'})); }).catch(() => {});
+const avvia = async () => {
+  try { await audio.play(); }
+  catch (e) {
+    if (e.name === 'AbortError') return;
+    await intero;
+    try { await audio.play(); } catch { scrivi('Non parte. Toccate di nuovo il sigillo.', 'n'); }
+  }
+};
+const scrivi = (t, tono) => {
+  const p = document.createElement('p'); p.className = tono + ' entra'; p.textContent = t; voce.replaceChildren(p);
+};
+const alterna = () => audio.paused ? avvia() : audio.pause();
+$('sigillo').onclick = alterna; $('pausa').onclick = alterna;
+
+const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+$('barra').oninput = e => { audio.currentTime = e.target.value / 1000 * (audio.duration || DURATA); frase = -2; disegna(); };
+
+const PLAY = 'M7 4l13 8-13 8z', STOP = 'M6 4h4v16H6zM14 4h4v16h-4z';
+const stato = () => {
+  const p = audio.paused;
+  $('ico').setAttribute('d', p ? PLAY : STOP); $('pausa').setAttribute('aria-label', p ? 'Riprendi' : 'Pausa');
+  $('sigillo').setAttribute('aria-label', p ? 'Ascolta la strillettera' : 'Metti in pausa');
+};
+audio.onplay = () => { scena.classList.remove('attesa'); $('comandi').classList.remove('via'); $('leggi').hidden = true; stato(); requestAnimationFrame(giro); };
+audio.onpause = () => { stato(); disegna(); };
+audio.onended = () => {
+  stato(); $('leggi').hidden = false; $('comandi').classList.add('via');
+  const p = document.createElement('p'), b = document.createElement('button');
+  p.className = 'q entra'; p.textContent = 'Della lettera è rimasta solo la cenere.';
+  b.textContent = 'Riascoltala'; b.type = 'button';
+  b.style.cssText = 'margin-top:12px;min-height:48px;padding:8px 26px;border-radius:26px;background:var(--cera);color:#fff;font-style:normal;font-size:20px';
+  b.onclick = () => { audio.currentTime = 0; frase = -2; avvia(); };
+  p.append(document.createElement('br'), b); voce.replaceChildren(p);
+};
+
+// la busta che brucia: una soglia che avanza su una trama casuale
+const W = 380, H = 268; let pix, trama, cx = fuoco.getContext('2d'), tela = document.createElement('canvas'), tc, scintille = [];
+tela.width = W; tela.height = H; tc = tela.getContext('2d', {willReadFrequently: true});
+fetch('chiusa-rossa.webp').then(r => r.blob()).then(createImageBitmap).then(b => {
+  tc.drawImage(b, 0, 0, W, H); pix = tc.getImageData(0, 0, W, H);
+  trama = new Float32Array(W * H);
+  for (const [passo, peso] of [[70, .5], [28, .28], [10, .14], [4, .08]]) {
+    const gw = Math.ceil(W / passo) + 2, g = Float32Array.from({length: gw * (Math.ceil(H / passo) + 2)}, Math.random);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const u = x / passo, v = y / passo, i = u | 0, j = v | 0, a = u - i, c = v - j, k = j * gw + i;
+      trama[y * W + x] += peso * ((g[k] * (1 - a) + g[k + 1] * a) * (1 - c) + (g[k + gw] * (1 - a) + g[k + gw + 1] * a) * c);
+    }
+  }
+  // brucia dai bordi verso il sigillo
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const d = Math.min(x, y, W - 1 - x, H - 1 - y) / (H / 2);
+    trama[y * W + x] = trama[y * W + x] * .55 + d * .45;
+  }
+}).catch(() => {});
+
+const PAD = {x: .2, y: .6, w: 1.4, h: 2};           // quanto la tela sporge dalla busta
+const tasca = $('tasca').style, patta = $('patta').style, stile = scena.style;
+const scintilla = (x, y, vx, vy, g, carta) => scintille.length < 170 && scintille.push({x, y, vx, vy, v: 1, g, carta, a: Math.random() * 6, r: (Math.random() - .5) * .3});
+
+const dipingi = p => {
+  const r = scena.clientWidth, dpr = Math.min(devicePixelRatio || 1, 2), bw = r * dpr, bh = bw * .704, fw = Math.round(bw * PAD.w), fh = Math.round(bh * PAD.h);
+  if (fuoco.width !== fw) { fuoco.width = fw; fuoco.height = fh; }
+  cx.clearRect(0, 0, fw, fh);
+  const x0 = bw * PAD.x, y0 = bh * PAD.y;
+  busta.style.visibility = p > 0 && pix ? 'hidden' : ''; busta.style.opacity = p > 0 && !pix ? 1 - p : '';
+  if (p > 0 && pix && p < 1) {
+    const out = tc.createImageData(W, H), s = p * 1.12 - .06, D = out.data, P = pix.data;
+    for (let k = 0, i = 0; k < trama.length; k++, i += 4) {
+      const d = trama[k] - s; if (d <= 0) continue;
+      if (d < .018) { D[i] = 255; D[i + 1] = 226; D[i + 2] = 130; }
+      else if (d < .045) { D[i] = 255; D[i + 1] = 120; D[i + 2] = 24; }
+      else { const n = Math.min(1, (d - .045) / .16) * (1 - p * .35); D[i] = P[i] * n; D[i + 1] = P[i + 1] * n; D[i + 2] = P[i + 2] * n; }
+      D[i + 3] = P[i + 3];
+      if (d < .012 && Math.random() < .0035) scintilla((k % W) / W, (k / W | 0) / H, (Math.random() - .5) * .006, -.006 - Math.random() * .012, 1 + Math.random() * 2.2);
+    }
+    tc.putImageData(out, 0, 0); cx.drawImage(tela, x0, y0, bw, bh);
+  }
+  scintille = scintille.filter(q => q.v > 0);
+  for (const q of scintille) {
+    if (!audio.paused) { q.x += q.vx; q.y += q.vy; q.a += q.r; q.v -= q.carta ? .016 : .014; if (q.carta) { q.vy += .0011; q.vx *= .985; } else q.vx += (Math.random() - .5) * .0016; }
+    cx.save(); cx.translate(x0 + q.x * bw, y0 + q.y * bh);
+    if (q.carta) { cx.rotate(q.a); cx.globalAlpha = Math.min(1, q.v * 2); cx.fillStyle = q.carta; cx.fillRect(-q.g * dpr, -q.g * dpr * .6, q.g * 2 * dpr, q.g * 1.2 * dpr); }
+    else { cx.globalCompositeOperation = 'lighter'; cx.fillStyle = `rgba(255,${120 + 110 * q.v | 0},40,${q.v})`; cx.beginPath(); cx.arc(0, 0, q.g * dpr, 0, 7); cx.fill(); }
+    cx.restore();
+  }
+};
+
+// tempi dell'apertura, in secondi: il sigillo si spezza, la patta si spalanca, poi parla
+const CREPA = 1.05, SCATTO = 1.25, CHIUDE = BRUCIA - .75;
+const passo = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+const volume = t => { const x = Math.max(0, t * 25), i = x | 0, v = k => parseInt(VOLUME[Math.min(VOLUME.length - 1, k)], 36) / 35 || 0; return v(i) + (v(i + 1) - v(i)) * (x - i); };
+
+let frase = -2, bocca = 0, furia = 0;
+const disegna = () => {
+  const t = audio.currentTime, d = audio.duration || DURATA, gira = !audio.paused;
+  $('barra').value = t / d * 1000; $('barra').style.setProperty('--p', t / d * 100 + '%'); $('tempo').textContent = mmss(Math.max(0, d - t));
+  let n = -1; while (n + 1 < FRASI.length && FRASI[n + 1][0] <= t + .06) n++;
+  if (n !== frase && !audio.ended) { frase = n; n < 0 ? voce.replaceChildren() : scrivi(FRASI[n][1], FRASI[n][2]); }
+
+  const v = gira && t < BRUCIA ? volume(t) : 0, urla = n >= 0 && 'ug'.includes(FRASI[n][2]);
+  const apre = Math.min(1, Math.pow(v, .62) * (urla ? 1.12 : .92));
+  bocca += (apre - bocca) * (apre > bocca ? .62 : .34);
+  furia += ((urla ? v : v * .55) - furia) * .3;
+
+  // da chiusa a spalancata, poi le labbra di carta seguono la voce, infine si richiude
+  const aperta = passo(SCATTO, SCATTO + .22, t) * (1 - passo(CHIUDE, CHIUDE + .45, t));
+  const colpo = passo(SCATTO, SCATTO + .2, t) * (1 - passo(SCATTO + .28, SCATTO + .75, t));
+  const m = calmo.matches ? .55 : bocca;
+  patta.transform = `rotateX(${aperta * (26 + m * 66) * (1 - colpo) + colpo * 158}deg)`;
+  tasca.transform = `rotateX(${-aperta * (4 + m * 30 + colpo * 10)}deg)`;
+  scena.classList.toggle('rotto', t > CREPA);
+  stile.setProperty('--rosso', passo(.15, SCATTO + .15, t).toFixed(3));
+  stile.setProperty('--brace', (aperta * Math.min(1, .3 + m * .75 + colpo * .5)).toFixed(3));
+  stile.setProperty('--luce', (aperta * Math.min(.9, .12 + furia * .85 + colpo * .6)).toFixed(3));
+
+  // trema prima di scoppiare, poi a ogni urlo
+  const trema = gira && !calmo.matches ? Math.max(furia * 1.05 - .06, passo(.1, SCATTO, t) * (1 - passo(SCATTO, SCATTO + .3, t)) * .55, passo(BRUCIA, BRUCIA + .5, t) * .3) : 0;
+  const a = () => Math.random() * 2 - 1, k = Math.max(0, trema);
+  busta.style.transform = k ? `translate(${a() * k * 9}px,${a() * k * 8}px) rotate(${a() * k * 3}deg) scale(${1 + furia * .07})` : '';
+  const p = voce.firstElementChild; if (p && urla && gira && !calmo.matches) p.style.transform = `scale(${1 + furia * .09}) rotate(${a() * furia * .8}deg)`;
+
+  if (gira && !calmo.matches && aperta > .5) {
+    const quante = colpo > .3 ? 5 : v > .5 && urla ? 1 + (Math.random() < .5) : v > .55 && Math.random() < .3 ? 1 : 0;
+    for (let i = 0; i < quante; i++) {
+      const an = -Math.PI / 2 + a() * 1.35, f = .008 + Math.random() * .017 * (colpo > .3 ? 1.6 : 1), c = Math.random() < .4;
+      scintilla(.5 + a() * .2, .3 + a() * .08, Math.cos(an) * f, Math.sin(an) * f * 1.35, c ? 2 + Math.random() * 3.4 : 1 + Math.random() * 2, c && ['#c3161b', '#e0373a', '#8d0d12', '#ecd9ab'][Math.random() * 4 | 0]);
+    }
+  }
+  dipingi(audio.ended ? 1 : Math.min(1, Math.max(0, (t - BRUCIA - .7) / 3.5)));
+};
+const giro = () => { disegna(); if (!audio.paused) requestAnimationFrame(giro); };
+}
+</script>
+</body>
+</html>

@@ -1,25 +1,25 @@
 // [secondo, testo, tono]: q calmo, n normale, u urlato, g gigante
 const FRASI = [[1.98, "Come osate?", "q"],
-  [3.77, "COME OSATE", "u"],
-  [4.47, "non esservi ancora iscritti alla Scuola di Magia e Stregoneria di HOGWARTS?!", "u"],
-  [8.98, "Ebbene…", "q"],
-  [10.22, "Preparate i vostri mantelli, lucidate le bacchette", "n"],
-  [13.03, "e fate le valigie!", "n"],
-  [14.18, "Perché siete ufficialmente invitati a…", "n"],
-  [17.05, "HOGWARTS!", "g"],
-  [18.6, "Vi aspetta un viaggio nel magico mondo di Harry Potter,", "n"],
-  [21.83, "con tanto di ingresso ai Warner Bros. Studio Tour – The Making of Harry Potter!", "n"],
-  [26.81, "Potrete passeggiare tra i set originali, scoprire i segreti delle riprese,", "n"],
-  [31.38, "visitare la Sala Grande, Diagon Alley e molto altro!", "n"],
-  [34.66, "E ATTENZIONE, perché non avete SCUSE!", "u"],
-  [37.32, "Avete UN ANNO INTERO per scegliere quando prenotare la vostra visita!", "n"],
-  [41.6, "Dunque, mi spiegate COSA STATE ASPETTANDO?!", "u"],
-  [44.42, "VOGLIO VEDERE LE VALIGIE PRONTE!", "u"],
-  [46.2, "VOGLIO VEDERE I BIGLIETTI PRENOTATI!", "u"],
-  [48.43, "E NON PROVATE A DELUDERMI!", "u"],
-  [50.66, "Distinti saluti.", "q"],
-  [51.8, "La vostra affezionatissima…", "q"],
-  [54.01, "Minerva McGranitt", "q"]];
+  [3.72, "COME OSATE", "u"],
+  [4.4, "non esservi ancora iscritti alla Scuola di Magia e Stregoneria di HOGWARTS?!", "u"],
+  [8.8, "Ebbene…", "q"],
+  [10.01, "Preparate i vostri mantelli, lucidate le bacchette", "n"],
+  [12.75, "e fate le valigie!", "n"],
+  [13.87, "Perché siete ufficialmente invitati a…", "n"],
+  [16.67, "HOGWARTS!", "g"],
+  [18.18, "Vi aspetta un viaggio nel magico mondo di Harry Potter,", "n"],
+  [21.33, "con tanto di ingresso ai Warner Bros. Studio Tour – The Making of Harry Potter!", "n"],
+  [26.19, "Potrete passeggiare tra i set originali, scoprire i segreti delle riprese,", "n"],
+  [30.64, "visitare la Sala Grande, Diagon Alley e molto altro!", "n"],
+  [33.84, "E ATTENZIONE, perché non avete SCUSE!", "u"],
+  [36.43, "Avete UN ANNO INTERO per scegliere quando prenotare la vostra visita!", "n"],
+  [40.61, "Dunque, mi spiegate COSA STATE ASPETTANDO?!", "u"],
+  [43.36, "VOGLIO VEDERE LE VALIGIE PRONTE!", "u"],
+  [45.09, "VOGLIO VEDERE I BIGLIETTI PRENOTATI!", "u"],
+  [47.27, "E NON PROVATE A DELUDERMI!", "u"],
+  [49.44, "Distinti saluti.", "q"],
+  [50.55, "La vostra affezionatissima…", "q"],
+  [52.71, "Minerva McGranitt", "q"]];
 // volume della voce 25 volte al secondo: una cifra in base 36 per volta, 0 silenzio, z urlo
-const VOLUME = '1100110111110111111111201011211212222110210000000277756b76fdb96ahg96866441632222110000000000003bzzxn5iuvue8url738gadhdot946nla5hyb91rzfeig742lll702ko7fr7781ozzkwfbqaml45begsrb622qrf4rjciekixt79izzzwl27ksb525766200000000000001ch24ida99agc8410000000000000000cff2ppoxz77plijzm62mmpepmf2ktkb747a61008bhf4987pzn2klkl2e8107jh204td308li610bzz66zrjm8zj794313842012210gke24ja867mkc2hi8315qd7brgaemild2pdda4a93ezzzl08kitxwxzsi10000000008zzzzzzzzq12zzzyzzzs415761000000000000342122213bmg6741rd408hg9656etua46gfemjiinqyza9nd2gfasyeafse8nf6azzffjwn1szzl203m97f354211goej3chb41mj4gfdcfqoa876ivka559nxd4ekf22bzzr49b85651jqi5cl719fank81054nsc56gkeb2dtfbhue263ptx7epm1tzw6006h753200000001xu3mnqbfn4ah977hb75mqidf75eiib89qd23rlktb8kfjntjb437613324a74uh1glmhekc8b9dk4hqt8bl8snchkbe54hpkc75695222216irclx1gfeaa59ia9evbwddnzzqf462865358pzn6roagpvya7ane712unofkkltqa10pwzzyqe4407db62000001gcazzx106vmi8687mkjc5466312uq718zlcazxizudvn4nmf8935vj7534411000022czn5mo2mypliezr958kfhd12rnkf7bd17a67787689mjof02zzgccra9pmahe3znlolevizs741ie835333641674000121320000000019zqd431674211127f89303wv6rzzi1df1dl8hp73dyl2rn721jo20ixvp863bcb91000001zzh85tj9pdgsoelflkexfnm97wl2brzze421953134332wzn94qo6ohgrpgqib2tl974uo60iz88srlatngwyt6197523322001mzl533vzz302lrzrmzzj3yyi2nsqzwh7bjb86863200000000000000027bzhgb3duth2afca7a77643125310000000009lqximzfa82dch822dh28b9mcc415648897869720000001kuvspllhba49lgmme17fnjfitqi22200000000001112332455556466445766756768768989baaaa9bbb9978897aa87888767767778a876677789777678677876665555665445545444343333232222221111100000';
-const BRUCIA = 55.60, DURATA = 60.80;
+const VOLUME = '110011011011011111111120101121111222211021000000138866dc69db998hjf8886541632233110000000000007jzzv9dstyj8orr936hbcicos858tf87puc63zwbfl980dooh01kob9r8891mzzjwddo9oi57gekyl852kmp7hqfijjitzb7hzzzvh26kq96169a610000000000000ak45eebaabec7410000000000000006cg8asjuyi0lom9zq73ikqfrmd0lulb848931038ch58fdcxt6erdo3c9108ml108uc00don210pzs0nzjofnrd95513852012320dnb19l997cqk59gg521fl2bolaeknlf0ohij5a92fzzzd0clgutswyrc0000000000tzzzzzzzr02xzzwzzzj417a60000000000002430223329mh6951oc20chg9a68oqm74fofjjggjlzzg8kh1igaxxdbgucale7gzzehny93zzw400lebd544321gngk3aib50mg4gdgbdum999evpnc76gzk6cnk63ayzu3df95751lod6ck12ddiqd4035btmbbeohj1fwkhfpf363tzs9fse2zzp300gb74200000000pt3hlobdk2bf97al95aslded1afgdbbli31mlipf7jghosmb636513326d4du45hkiclf9bbcl5fjrb8nannafh9c46gmjd86992222338zldz89gdbda8gbcftatdeozttf86186336kwycbsharwyifcmj820psmkkhmvsc10spzzwnb820e894100000ffetyv102ypk9789tnnc655521fug30vwmhrzdzw4ws4lyi9c45yic548521000122pyfjsd1yonjfrxe88ihij31tpoibaa088778be999nin10mzjgcog5jndfe1utmpnfxazk743ie3432246049710012223000000001bztha2186411114dga710jzglzzp1ai1cs9kt83ezh5vk614rg00uzwf977bba2000001yzqa5qn9ndjuoemkpemr9tj3iza3mtzl750765224441xzo84rnaremvrkom2czg95kui02zk2nzv6qp7zxr6187613330005xzj669zz810gqwv8zzr1uzl2nzvztj9ckb96774100000000000000067wpie59qpf2addcce7b64214421000000002gnwpdyhaa4cbe722ge2adigc911656aab6a9841000000eprnljkhbb4djeki936fmfejqpb03000000000001113323355454555454656545766767889a9899a9a98877788a877778566666778875656669686666667766665545555434444443433333222222221111100000';
+const BRUCIA = 54.26, DURATA = 59.46;

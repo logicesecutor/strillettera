@@ -117,10 +117,10 @@ summary{min-height:44px;display:grid;place-items:center;cursor:pointer;text-deco
   <details id="leggi" hidden><summary>Rileggi la strillettera</summary><div id="testo"></div></details>
   Voce generata con <a href="https://elevenlabs.io" rel="noopener">elevenlabs.io</a>
 </footer>
-<audio id="audio" src="strillettera.mp3?v=3" preload="auto"></audio>
+<audio id="audio" src="strillettera.mp3?v=4" preload="auto"></audio>
 </main>
 
-<script src="tempi.js?v=3"></script>
+<script src="tempi.js?v=4"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -141,7 +141,7 @@ const largo = innerWidth > 760;
 FRASI.forEach(([, t]) => { const p = document.createElement('p'); p.textContent = t; $('testo').append(p); });
 
 // l'audio si scarica subito per intero, così sui telefoni parte senza attese; parte sempre da un tocco
-const intero = fetch('strillettera.mp3?v=3').then(r => { if (!r.ok) throw 0; return r.blob(); })
+const intero = fetch('strillettera.mp3?v=4').then(r => { if (!r.ok) throw 0; return r.blob(); })
   .then(f => { if (audio.paused && !audio.currentTime) audio.src = URL.createObjectURL(new Blob([f], {type: 'audio/mpeg'})); }).catch(() => {});
 const avvia = async () => {
   try { await audio.play(); }

@@ -87,11 +87,11 @@ h1{position:relative;margin:0;font:400 clamp(20px,6vw,42px)/1.9 Meddon,cursive;w
 #voce small{display:block;margin-top:8px;font-size:17px;color:#e2c79a}
 #voce .q{font-style:italic;color:#ecd4a6}
 #voce .u{font-family:'IM Fell English SC',serif;font-size:1.3em;line-height:1.08;color:#fff3d8}
-#voce .g{font-family:'IM Fell English SC',serif;font-size:clamp(54px,17.4vw,128px);line-height:1;color:var(--fiamma)}
+#voce .g{font-family:'IM Fell English SC',serif;font-size:clamp(38px,12.4vw,104px);line-height:1;color:var(--fiamma)}
 #voce .entra{animation:entra .22s ease-out}
 @keyframes entra{from{opacity:0;transform:scale(1.12)}}
 </style>
-<div id="voce"><p>Toccate il sigillo per aprirla.<small>Alzate il volume. Dura un minuto e mezzo.</small></p></div>
+<div id="voce"><p>Toccate il sigillo per aprirla.<small>Alzate il volume. Dura un minuto.</small></p></div>
 
 <style>
 #comandi{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;width:min(100%,460px)}
@@ -117,10 +117,10 @@ summary{min-height:44px;display:grid;place-items:center;cursor:pointer;text-deco
   <details id="leggi" hidden><summary>Rileggi la strillettera</summary><div id="testo"></div></details>
   Voce generata con <a href="https://elevenlabs.io" rel="noopener">elevenlabs.io</a>
 </footer>
-<audio id="audio" src="strillettera.mp3" preload="auto"></audio>
+<audio id="audio" src="strillettera.mp3?v=2" preload="auto"></audio>
 </main>
 
-<script src="tempi.js"></script>
+<script src="tempi.js?v=2"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -141,7 +141,7 @@ const largo = innerWidth > 760;
 FRASI.forEach(([, t]) => { const p = document.createElement('p'); p.textContent = t; $('testo').append(p); });
 
 // l'audio si scarica subito per intero, così sui telefoni parte senza attese; parte sempre da un tocco
-const intero = fetch('strillettera.mp3').then(r => { if (!r.ok) throw 0; return r.blob(); })
+const intero = fetch('strillettera.mp3?v=2').then(r => { if (!r.ok) throw 0; return r.blob(); })
   .then(f => { if (audio.paused && !audio.currentTime) audio.src = URL.createObjectURL(new Blob([f], {type: 'audio/mpeg'})); }).catch(() => {});
 const avvia = async () => {
   try { await audio.play(); }

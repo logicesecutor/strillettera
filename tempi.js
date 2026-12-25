@@ -7,19 +7,19 @@ const FRASI = [[1.98, "Come osate?", "q"],
   [13.03, "e fate le valigie!", "n"],
   [14.18, "Perché siete ufficialmente invitati a…", "n"],
   [17.05, "HOGWARTS!", "g"],
-  [18.39, "Vi aspetta un viaggio nel magico mondo di Harry Potter,", "n"],
-  [21.62, "con tanto di ingresso ai Warner Bros. Studio Tour – The Making of Harry Potter!", "n"],
-  [26.61, "Potrete passeggiare tra i set originali, scoprire i segreti delle riprese,", "n"],
-  [31.17, "visitare la Sala Grande, Diagon Alley e molto altro!", "n"],
-  [34.46, "E ATTENZIONE, perché non avete SCUSE!", "u"],
-  [37.11, "Avete UN ANNO INTERO per scegliere quando prenotare la vostra visita!", "n"],
-  [41.4, "Dunque, mi spiegate COSA STATE ASPETTANDO?!", "u"],
-  [44.22, "VOGLIO VEDERE LE VALIGIE PRONTE!", "u"],
-  [45.99, "VOGLIO VEDERE I BIGLIETTI PRENOTATI!", "u"],
-  [48.23, "E NON PROVATE A DELUDERMI!", "u"],
-  [50.46, "Distinti saluti.", "q"],
-  [51.59, "La vostra affezionatissima…", "q"],
-  [53.82, "Minerva McGonagall", "q"]];
+  [18.6, "Vi aspetta un viaggio nel magico mondo di Harry Potter,", "n"],
+  [21.83, "con tanto di ingresso ai Warner Bros. Studio Tour – The Making of Harry Potter!", "n"],
+  [26.81, "Potrete passeggiare tra i set originali, scoprire i segreti delle riprese,", "n"],
+  [31.38, "visitare la Sala Grande, Diagon Alley e molto altro!", "n"],
+  [34.66, "E ATTENZIONE, perché non avete SCUSE!", "u"],
+  [37.32, "Avete UN ANNO INTERO per scegliere quando prenotare la vostra visita!", "n"],
+  [41.6, "Dunque, mi spiegate COSA STATE ASPETTANDO?!", "u"],
+  [44.42, "VOGLIO VEDERE LE VALIGIE PRONTE!", "u"],
+  [46.2, "VOGLIO VEDERE I BIGLIETTI PRENOTATI!", "u"],
+  [48.43, "E NON PROVATE A DELUDERMI!", "u"],
+  [50.66, "Distinti saluti.", "q"],
+  [51.8, "La vostra affezionatissima…", "q"],
+  [54.01, "Minerva McGranitt", "q"]];
 // volume della voce 25 volte al secondo: una cifra in base 36 per volta, 0 silenzio, z urlo
-const VOLUME = '1100110111110211111111201011211212222110210000000287756b76feba7bhga6966441633222210000000000003czzzo5iwwvf9vsl739gadhepua46ola5hzba1szffjh752mll702lo8fs7781pzzkxfbranm45begtsb623rsf4sjdiflizu79jzzzxm27ktb525866200000000000001ci24ida9aahd8410000000000000000cff2qqpyz77qlikzm72mmqfqnf2kvkc757b61008chg4987qzo2kmlm2e8107jh204ud308lj610czz66zskn8zk795413842012220gle24ka877nlc2hi8315qd7csgaenjmd2qeda4aa3ezzzm08liuyxzztj10000000006hzzzvq26ivd635867200000000000000352122214cpd6742uc30agf8656hvt848iegmkjjmtzz7apb2oderuf9itcboe7dzydhlxl1xzzf205n9ae253213knej1egb41pi4iedbfun9877jvid65bpvf8gmd22fzzp4ed75651nqg6cm52afdpi91154upb6dfid92itfalqd464tww8esj1wzp400af752200000002zr2qmr8jm2dga79ib76srhff58giia99rb16tlnt89nfjrtl9347613325b68xe3gnmghkc8b9ki6its5el6wlbilbe47jqkc65884222226hocqt1ifeba6chb9kvgwagpzzrd451875369szk6vn8jwwxefcnd613wnofmjowk810vpzzyoc440ada52000002hcdzwo00cxjd7788olnc5566316vu61gzlbdzvqzskzq2opd8a27yh8534311000122fzpasp1uvqlifzr75alghc16tqke6cc19977788689ohqd04zzecet4crlbid9zkjplhwfzp742jf74532373278300112141000000001gzqb421885211138f89205zs5wzzd1gd2gm7po73izd6vj712mn10mzyn772cdb80000002zzf76shcrcjuogldohjzbsn68xj2fszzc523944134324zzm84rn8qejuojpi93wj977wn40sz5avpkfvlmvws5196513331002qyj434zzz204oqzqtzzh8zth2sypzxh6dka87863100000000000000047hzlha3gurf2edda7a6864313431000000000bmtzerydb72feg732gf29ccldd215648997869720000000oxvwsoqkd84arimnf178mf848713543210000000000000111333346556656646486774687787899aaabababcba988999aa87879776767889a77767878987767777787676555566535554544443333333222222111110000';
-const BRUCIA = 55.63, DURATA = 60.83;
+const VOLUME = '1100110111110111111111201011211212222110210000000277756b76fdb96ahg96866441632222110000000000003bzzxn5iuvue8url738gadhdot946nla5hyb91rzfeig742lll702ko7fr7781ozzkwfbqaml45begsrb622qrf4rjciekixt79izzzwl27ksb525766200000000000001ch24ida99agc8410000000000000000cff2ppoxz77plijzm62mmpepmf2ktkb747a61008bhf4987pzn2klkl2e8107jh204td308li610bzz66zrjm8zj794313842012210gke24ja867mkc2hi8315qd7brgaemild2pdda4a93ezzzl08kitxwxzsi10000000008zzzzzzzzq12zzzyzzzs415761000000000000342122213bmg6741rd408hg9656etua46gfemjiinqyza9nd2gfasyeafse8nf6azzffjwn1szzl203m97f354211goej3chb41mj4gfdcfqoa876ivka559nxd4ekf22bzzr49b85651jqi5cl719fank81054nsc56gkeb2dtfbhue263ptx7epm1tzw6006h753200000001xu3mnqbfn4ah977hb75mqidf75eiib89qd23rlktb8kfjntjb437613324a74uh1glmhekc8b9dk4hqt8bl8snchkbe54hpkc75695222216irclx1gfeaa59ia9evbwddnzzqf462865358pzn6roagpvya7ane712unofkkltqa10pwzzyqe4407db62000001gcazzx106vmi8687mkjc5466312uq718zlcazxizudvn4nmf8935vj7534411000022czn5mo2mypliezr958kfhd12rnkf7bd17a67787689mjof02zzgccra9pmahe3znlolevizs741ie835333641674000121320000000019zqd431674211127f89303wv6rzzi1df1dl8hp73dyl2rn721jo20ixvp863bcb91000001zzh85tj9pdgsoelflkexfnm97wl2brzze421953134332wzn94qo6ohgrpgqib2tl974uo60iz88srlatngwyt6197523322001mzl533vzz302lrzrmzzj3yyi2nsqzwh7bjb86863200000000000000027bzhgb3duth2afca7a77643125310000000009lqximzfa82dch822dh28b9mcc415648897869720000001kuvspllhba49lgmme17fnjfitqi22200000000001112332455556466445766756768768989baaaa9bbb9978897aa87888767767778a876677789777678677876665555665445545444343333232222221111100000';
+const BRUCIA = 55.60, DURATA = 60.80;
